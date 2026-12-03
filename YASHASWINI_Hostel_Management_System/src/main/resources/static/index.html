@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YASHASWINI | Hostel Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark brandbar"><div class="container"><a class="navbar-brand fw-bold" href="/">YASHASWINI <span class="fw-normal">Hostel Management</span></a><span class="badge text-bg-light">Spring Boot REST API</span></div></nav>
+<main class="container py-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><div><h1 class="h3 mb-1">Hostel Student Records</h1><p class="text-secondary mb-0">Manage admissions, rooms and fee balances</p></div><button class="btn btn-primary" id="newBtn">+ Add student</button></div>
+<div id="alertArea" aria-live="polite"></div>
+<div class="row g-3 mb-3">
+ <div class="col-md-4"><div class="stat-card"><small>Total students</small><div id="totalCount" class="stat-number">—</div></div></div>
+ <div class="col-md-4"><div class="stat-card"><small>Students with pending fees</small><div id="pendingCount" class="stat-number">—</div></div></div>
+ <div class="col-md-4"><div class="stat-card"><small>Total pending fees</small><div id="pendingTotal" class="stat-number">₹ —</div></div></div></div>
+</div>
+<div class="card shadow-sm mb-3"><div class="card-body">
+ <div class="row g-2 align-items-end">
+  <div class="col-lg-3"><label class="form-label" for="roomSearch">Room report</label><input id="roomSearch" class="form-control" placeholder="e.g. A-101"></div>
+  <div class="col-lg-2"><button id="roomBtn" class="btn btn-outline-primary w-100">Search room</button></div>
+  <div class="col-lg-2"><label class="form-label" for="startDate">Admission from</label><input type="date" id="startDate" class="form-control"></div>
+  <div class="col-lg-2"><label class="form-label" for="endDate">Admission to</label><input type="date" id="endDate" class="form-control"></div>
+  <div class="col-lg-2"><button id="dateBtn" class="btn btn-outline-primary w-100">Date report</button></div>
+  <div class="col-lg-1"><button id="allBtn" class="btn btn-outline-secondary w-100">All</button></div>
+ </div>
+ <div class="mt-3 d-flex gap-2 flex-wrap"><button id="pendingBtn" class="btn btn-sm btn-warning">Pending fees only</button><span id="reportLabel" class="small text-secondary align-self-center">Showing all students</span></div>
+</div></div>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>ID</th><th>Student</th><th>Room</th><th>Admission</th><th>Total fees</th><th>Paid</th><th>Pending</th><th>Status</th><th>Actions</th></tr></thead><tbody id="studentRows"><tr><td colspan="9" class="text-center py-4">Loading records…</td></tr></tbody></table></div></div>
+</main>
+<div class="modal fade" id="studentModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+ <form id="studentForm"><div class="modal-header"><h2 class="modal-title fs-5" id="modalTitle">Add hostel student</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+ <div class="modal-body"><input type="hidden" id="studentId">
+ <div class="row g-3">
+  <div class="col-md-6"><label class="form-label">Student name *</label><input class="form-control" id="studentName" required maxlength="100"></div>
+  <div class="col-md-6"><label class="form-label">Room number *</label><input class="form-control" id="roomNumber" required maxlength="10" pattern="[A-Za-z0-9-]{1,10}" title="Use 1-10 letters, numbers or hyphens"></div>
+  <div class="col-md-6"><label class="form-label">Admission date *</label><input type="date" class="form-control" id="admissionDate" required></div>
+  <div class="col-md-6"><label class="form-label">Total fees (₹) *</label><input type="number" class="form-control" id="totalFees" min="0" step="0.01" required></div>
+  <div class="col-md-6"><label class="form-label">Fees paid (₹) *</label><input type="number" class="form-control" id="feesPaid" min="0" step="0.01" required></div>
+  <div class="col-md-6"><label class="form-label">Pending fees (calculated)</label><input class="form-control" id="pendingFees" disabled></div>
+ </div><p class="small text-secondary mt-3 mb-0">Required fields are marked *. Paid fees cannot exceed total fees. Pending fees are calculated by the server.</p>
+ </div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit" id="saveBtn">Save student</button></div></form>
+</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="/js/app.js"></script>
+</body></html>
